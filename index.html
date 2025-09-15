@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>website</title>
+</head>
+<body>
+
+
+    <div class="navbar">
+        <h3 id="title"><a href="/">KEITH ANDREY.</a></h1>
+        <ul id="buttons">
+            <li><a href="#about">BIO.</a></li>
+            <li><a href="#experiences">EXPERIENCES.</a></li>
+        </ul>
+    </div>
+    
+    <div class="content">
+        <section id="about" class="reveal">
+            <h2 class="reveal">hi! im keith andrey! 👋</h2>
+            <h4 class="reveal gray">15 @ philippines - a student 🧑‍🎓, a journalist 🖊️, and a human.</h4>
+            <h4 class="reveal gray">im a student from the institute: negros occidental high school, and have been for 2 years! my section is 9-betelgeuse.</h4>
+            <h4 class="reveal gray">i have a passion for computers and stuff like that</h4>
+        </section>
+
+        <section id="experiences" class="reveal">
+
+            <h2 class="title">Experiences</h2>
+            <section class="reveal">
+                <h3 class="gray">* divisions schools press conference (05/25/23)</h3>
+                <p>in this day, i was fortunate enough to have been able to compete the divisions schools press conference (dspc) along with all of my friends!</p>
+                <p>besides the competition, it was really hard to juggle school-life and journalism.</p>
+                <p>during those times, after class ends, we were always practicing journalism non-stop. they were determined to win.</p>
+                <p>i fortunately was able to grasp what it was like winning the division and being able to qualify for regionals. those times were the most memorable in my life.</p>
+            </section>
+
+            <br>
+
+            <section class="reveal">
+                <h3 class="gray">* wowowow joined the ste program!! (06/10/23)</h3>
+                <p>6-7 months before i took the exams, i didn't know what the program was at the start. i was able to learn only from my friend kase she introduced me to it.</p>
+                <p>little did i know, joining this program would lead to the best and worst part of my life. at the initial start of my highschool days, it was terrifying. seeing the school that my siblings, parents and even grandparents went on seemed so cool to see.</p>
+                <p>it was such a struggle to maintain a grade especially if there is 11 subjects that we have to learn. imagine exams???</p>
+                <p>but i'm still happy and i will keep working hard just to be able to stay here.</p>
+            </section>
+
+
+        </section>
+
+
+
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const delay = el.dataset.delay || '0s';
+                el.style.setProperty('--delay', delay);
+                el.classList.add('visible');
+                observer.unobserve(el);
+            }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.dataset.delay = `${i * 0.3}s`;
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
